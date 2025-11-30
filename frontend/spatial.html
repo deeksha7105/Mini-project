@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spatial Visualization - Extreme Precipitation Explorer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.earthengine.google.com/client-api?v=client"></script>
+</head>
+<body class="font-sans bg-gradient-to-br from-blue-50 via-white to-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="spatial.html" class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">Indices</a>
+                    <a href="timeseries.html" class="text-gray-600 hover:text-blue-600 transition-colors">Time Series / Correlation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Page Title -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Spatial Visualization</h1>
+            <p class="text-gray-600">Explore annual spatial maps of extreme precipitation indices</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Left Sidebar Controls -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-md p-6 space-y-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Controls</h2>
+                    
+                    <!-- Year Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Year</label>
+                        <select id="yearSelect" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <!-- Index Selection -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Index</label>
+                        <select id="indexSelect" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                    <!-- Load Button -->
+                    <button id="loadMapBtn" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                        Load Map
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Map Container -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Map View</h2>
+                    <div id="mapContainer" class="w-full h-96 border border-gray-200 rounded-lg overflow-hidden bg-gray-100">
+                        <div class="flex items-center justify-center h-full text-gray-500">
+                            <div class="text-center">
+                                <svg class="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                                </svg>
+                                <p>Select a year and index to load the map</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Legend -->
+                    <div id="legendContainer" class="mt-4 hidden">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h3 class="text-sm font-semibold text-gray-700 mb-2">Legend</h3>
+                            <div id="legendContent" class="text-sm text-gray-600"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Index Description Box -->
+                <div id="indexDescription" class="bg-white rounded-xl shadow-md p-6 hidden">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Index Description</h2>
+                    <div id="descriptionContent" class="text-gray-700 leading-relaxed"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/spatial.js"></script>
+</body>
+</html>
+

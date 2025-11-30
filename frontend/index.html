@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Precipitation Explorer - Coastal Karnataka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans bg-gradient-to-br from-blue-50 via-white to-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-blue-600 font-semibold text-lg hover:text-blue-700 transition-colors">Home</a>
+                    <a href="spatial.html" class="text-gray-600 hover:text-blue-600 transition-colors">Indices</a>
+                    <a href="timeseries.html" class="text-gray-600 hover:text-blue-600 transition-colors">Time Series / Correlation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Page Title -->
+        <div class="text-center mb-16 fade-in">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Extreme Precipitation Explorer</h1>
+            <p class="text-2xl text-gray-600">Coastal Karnataka</p>
+        </div>
+
+        <!-- Description Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-12 fade-in-up">
+            <div class="max-w-3xl mx-auto text-center space-y-4">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">About This Application</h2>
+                
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p class="text-lg">
+                        This web application provides comprehensive visualization and analysis tools for extreme precipitation 
+                        indices in Coastal Karnataka, powered by Google Earth Engine and CHIRPS rainfall data.
+                    </p>
+                    
+                    <p class="text-lg">
+                        Explore <strong>ETCCDI (Expert Team on Climate Change Detection and Indices)</strong> indices including 
+                        annual precipitation totals, extreme wet days, consecutive dry/wet days, and maximum precipitation events 
+                        to understand climate patterns and variability.
+                    </p>
+                    
+                    <p class="text-lg">
+                        Analyze spatial distributions across years, examine temporal trends through time series analysis, 
+                        and investigate correlations between precipitation extremes and atmospheric circulation patterns 
+                        such as ENSO and IOD.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow fade-in-up" style="animation-delay: 0.1s">
+                <div class="text-blue-600 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Spatial Visualization</h3>
+                <p class="text-gray-600">Explore annual spatial maps of extreme precipitation indices using Google Earth Engine integration.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow fade-in-up" style="animation-delay: 0.2s">
+                <div class="text-blue-600 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Time Series Analysis</h3>
+                <p class="text-gray-600">Examine temporal trends and patterns in precipitation indices over selected year ranges.</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow fade-in-up" style="animation-delay: 0.3s">
+                <div class="text-blue-600 mb-4">
+                    <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Correlation Analysis</h3>
+                <p class="text-gray-600">Investigate relationships between precipitation extremes and atmospheric circulation patterns.</p>
+            </div>
+        </div>
+
+        <!-- Quick Start Button -->
+        <div class="text-center fade-in-up" style="animation-delay: 0.4s">
+            <a href="spatial.html" class="inline-block bg-blue-600 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg">
+                Start Exploring →
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-20 py-8 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600">
+            <p>Extreme Precipitation Explorer - Powered by Google Earth Engine & CHIRPS Data</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
